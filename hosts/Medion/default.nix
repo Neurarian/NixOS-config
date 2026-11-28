@@ -30,6 +30,8 @@
     fstrim.enable = true;
     printing.enable = true;
     libinput.enable = true;
+    # Load nvidia driver for Xorg and Wayland
+    xserver.videoDrivers = ["nvidia"];
   };
   hardware = {
     services = {
@@ -41,24 +43,24 @@
       enable = true;
     };
     bluetooth.enable = true;
-  };
-
-  # Load nvidia driver for Xorg and Wayland
-  services.xserver.videoDrivers = ["nvidia"];
-
-  hardware.nvidia = {
-    # Modesetting is required.
-    modesetting.enable = true;
-    powerManagement.enable = false;
-    powerManagement.finegrained = false;
-    open = false;
-    nvidiaSettings = true;
-    package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
-    prime = {
-      # Hybrid Graphics configuration.
-      sync.enable = true;
-      intelBusId = "PCI:0:0:2";
-      nvidiaBusId = "PCI:0:1:0";
+    nvidia = {
+      # Modesetting is required.
+      modesetting.enable = true;
+      powerManagement.enable = false;
+      powerManagement.finegrained = false;
+      open = false;
+      nvidiaSettings = true;
+      package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+      prime = {
+        # Hybrid Graphics configuration.
+        sync.enable = true;
+        intelBusId = "PCI:0:0:2";
+        nvidiaBusId = "PCI:0:1:0";
+      };
+    };
+    logitech.wireless = {
+      enable = true;
+      enableGraphical = true;
     };
   };
 

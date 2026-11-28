@@ -37,6 +37,19 @@
     };
   };
 
+  # Remap mouse side buttons to shift/ctrl
+  makima = {
+    enable = true;
+    devices."Logitech G705 Mouse" = ''
+      [settings]
+      CUSTOM_MODIFIERS = "BTN_SIDE-BTN_EXTRA"
+
+      [remap]
+      BTN_EXTRA = ["KEY_LEFTSHIFT"]
+      BTN_SIDE = ["KEY_LEFTCTRL"]
+    '';
+  };
+
   # Music daemon
   mpd.enable = true;
 

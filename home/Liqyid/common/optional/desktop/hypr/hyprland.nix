@@ -380,9 +380,6 @@
             # Next workspace on monitor
             {_args = ["CTRL + ALT + right" (lib.generators.mkLuaInline ''hl.dsp.focus({ workspace = "m+1" })'')];}
             {_args = ["CTRL + ALT + left" (lib.generators.mkLuaInline ''hl.dsp.focus({ workspace = "m-1" })'')];}
-            # Mouse side buttons
-            {_args = ["mouse:275" (exec "wl-copy $(wl-paste -p)")];}
-            {_args = ["mouse:276" (exec "wtype -M ctrl -M shift v -m ctrl -m shift")];}
             # Mouse drag/resize
             {_args = ["${mod} + mouse:272" (lib.generators.mkLuaInline "hl.dsp.window.drag()") {mouse = true;}];}
             {_args = ["${mod} + mouse:273" (lib.generators.mkLuaInline "hl.dsp.window.resize()") {mouse = true;}];}
