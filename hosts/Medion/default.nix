@@ -39,7 +39,11 @@
   };
   hardware = {
     services = {
-      powermanagement.enable = true;
+      powermanagement = {
+        enable = true;
+        # Intel xHCI USB controller
+        keepAwake = ["0000:00:14.0"];
+      };
       # Enable fn keybindings
       actkbd.enable = true;
       coolercontrol.enable = true;
