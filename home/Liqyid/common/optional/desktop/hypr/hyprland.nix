@@ -163,7 +163,7 @@
             _args = [
               {
                 match = {class = "steam";};
-                workspace = "5 silent";
+                workspace = 5;
               }
             ];
           }
@@ -198,7 +198,7 @@
             kb_layout = "us, de";
             kb_options = "grp:win_space_toggle";
             follow_mouse = 1;
-            touchpad.natural_scroll = true;
+            touchpad.natural_scroll = false;
             sensitivity = 0;
           };
           general = {
@@ -345,6 +345,9 @@
             {_args = ["${mod} + F" (lib.generators.mkLuaInline "hl.dsp.window.fullscreen()")];}
             {_args = ["${mod} + Q" (lib.generators.mkLuaInline "hl.dsp.window.pseudo()")];}
             {_args = ["CTRL + space" (lib.generators.mkLuaInline "hl.dsp.window.float({ action = \"toggle\" })")];}
+            # Disable Medion display on lid close
+            {_args = ["switch:on:Lid Switch" (lib.generators.mkLuaInline ''function() hl.monitor({ output = "eDP-1", disabled = true }) end'') {locked = true;}];}
+            {_args = ["switch:off:Lid Switch" (lib.generators.mkLuaInline ''function() hl.monitor({ output = "eDP-1", disabled = false }) end'') {locked = true;}];}
             # Enter resize submap
             {_args = ["${mod} + R" (lib.generators.mkLuaInline ''hl.dsp.submap("resize")'')];}
             # Screenshots
@@ -397,6 +400,23 @@
           ++ workspaces;
       };
       extraConfig = ''
+        local laptop = "eDP-1"
+
+        local function lidClosed()
+          for _, name in ipairs({ "LID0", "LID", "LID1" }) do
+            local f = io.open("/proc/acpi/button/lid/" .. name .. "/state", "r")
+            if f then
+              local state = f:read("*a")
+              f:close()
+              return state:find("closed") ~= nil
+            end
+          end
+          return false
+        end
+
+        if lidClosed() then
+          hl.monitor({ output = laptop, disabled = true })
+        end
         hl.on("hyprland.start", function()
           hl.exec_cmd("hyprctl setcursor ${cursorName} ${toString pointer.size}")
           hl.exec_cmd("sleep 1s && matshell wall-rand")
