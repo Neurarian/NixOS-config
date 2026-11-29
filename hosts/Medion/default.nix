@@ -38,6 +38,8 @@
       powermanagement.enable = true;
       # Enable fn keybindings
       actkbd.enable = true;
+      coolercontrol.enable = true;
+      solaar.enable = true;
     };
     graphics = {
       enable = true;
@@ -57,10 +59,6 @@
         intelBusId = "PCI:0:0:2";
         nvidiaBusId = "PCI:0:1:0";
       };
-    };
-    logitech.wireless = {
-      enable = true;
-      enableGraphical = true;
     };
   };
 
