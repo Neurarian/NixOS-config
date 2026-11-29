@@ -16,6 +16,10 @@
   networking = {
     hostName = "Medion"; # Define your hostname.
     networkmanager.ensureProfiles.profiles.ChArian_Inet.connection.interface-name = "wlp110s0";
+    interfaces.enp109s0f1.wakeOnLan = {
+      enable = true;
+      policy = ["magic"];
+    };
     # FOSS Airdrop alternative
     localsend.enable = true;
     # Wifi & local SSH
