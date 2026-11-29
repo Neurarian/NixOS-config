@@ -1,4 +1,8 @@
-{user, ...}: {
+{
+  user,
+  lib,
+  ...
+}: {
   home = {
     username = "${user}";
     homeDirectory = "/home/${user}";
@@ -63,4 +67,8 @@
   systemd.user.enable = true;
   power_monitor.enable = true;
   polkit_gnome.enable = true;
+
+  wayland.windowManager.hyprland.settings.config = {
+    render.direct_scanout = lib.mkForce false;
+  };
 }
