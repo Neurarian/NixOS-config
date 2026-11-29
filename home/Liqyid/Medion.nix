@@ -70,5 +70,6 @@
 
   wayland.windowManager.hyprland.settings.config = {
     render.direct_scanout = lib.mkForce false;
+    input.kb_layout = lib.mkForce "de, us";
   };
 }
