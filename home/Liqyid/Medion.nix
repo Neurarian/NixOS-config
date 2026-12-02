@@ -68,8 +68,22 @@
   power_monitor.enable = true;
   polkit_gnome.enable = true;
 
-  wayland.windowManager.hyprland.settings.config = {
-    render.direct_scanout = lib.mkForce false;
-    input.kb_layout = lib.mkForce "de, us";
+  wayland.windowManager.hyprland.settings = {
+    config = {
+      render.direct_scanout = lib.mkForce false;
+      input.kb_layout = lib.mkForce "de, us";
+    };
+    monitor = [
+      {
+        output = "HDMI-A-1";
+        mode = "2560x1440@144";
+        position = "0x0";
+        bitdepth = 10;
+        cm = "hdr";
+        sdrbrightness = 1.0;
+        sdrsaturation = 1.0;
+        scale = 1;
+      }
+    ];
   };
 }
