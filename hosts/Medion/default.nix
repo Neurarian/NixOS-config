@@ -32,6 +32,11 @@
   services = {
     # Enable TRIM
     fstrim.enable = true;
+    logind.settings.Login = {
+      HandleLidSwitch = "ignore";
+      HandleLidSwitchExternalPower = "ignore";
+      HandleLidSwitchDocked = "ignore";
+    };
     printing.enable = true;
     libinput.enable = true;
     # Load nvidia driver for Xorg and Wayland
