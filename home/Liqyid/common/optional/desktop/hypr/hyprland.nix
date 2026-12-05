@@ -138,7 +138,7 @@
           {
             _args = [
               {
-                match = {class = "com.github.th_ch.youtube_music";};
+                match = {class = "com.github.th-ch.youtube-music";};
                 workspace = 2;
               }
             ];
@@ -155,6 +155,7 @@
             _args = [
               {
                 match = {class = "zen-beta";};
+                idle_inhibit = "fullscreen";
                 workspace = 4;
               }
             ];
@@ -170,6 +171,14 @@
           {
             _args = [
               {
+                match = {class = "steam_app_.*";};
+                idle_inhibit = "focus";
+              }
+            ];
+          }
+          {
+            _args = [
+              {
                 match = {class = "discord";};
                 workspace = "6 silent";
               }
@@ -179,14 +188,6 @@
             _args = [
               {
                 match = {class = "firefox";};
-                idle_inhibit = "fullscreen";
-              }
-            ];
-          }
-          {
-            _args = [
-              {
-                match = {class = "zen";};
                 idle_inhibit = "fullscreen";
               }
             ];
@@ -351,7 +352,7 @@
             # Enter resize submap
             {_args = ["${mod} + R" (lib.generators.mkLuaInline ''hl.dsp.submap("resize")'')];}
             # Screenshots
-            {_args = ["${mod} + P" (exec "grimblast --notify --freeze copysave area")];}
+            {_args = ["${mod} + CTRL + P" (exec "grimblast --notify --freeze copysave area")];}
             {_args = ["${mod} + SHIFT + P" (exec "grimblast --notify copysave active")];}
             {_args = ["${mod} + ALT + P" (exec "grimblast --notify copysave screen")];}
             # Apps
