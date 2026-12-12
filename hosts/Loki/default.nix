@@ -84,6 +84,7 @@
       ckan.enable = true;
     };
     vr.enable = true;
+    oversteer.enable = true;
   };
 
   # VFIO: single GPU passthrough for 6800XT
