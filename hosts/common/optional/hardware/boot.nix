@@ -46,7 +46,7 @@
         systemd-boot.enable = true;
         efi.canTouchEfiVariables = true;
         timeout = 0;
-        grub.configurationLimit = 3;
+        systemd-boot.configurationLimit = 5;
       };
       # Use tmpfs to decrease strain on NVME
       tmp.useTmpfs = true;

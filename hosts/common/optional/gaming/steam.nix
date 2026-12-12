@@ -34,7 +34,7 @@
           pkgs.ckan
         ];
       loginShellInit = ''
-        [[ "$(tty)" = "dev/tty2" ]] && gs.sh
+        [[ "$(tty)" = "/dev/tty2" ]] && gs.sh
       '';
     };
 

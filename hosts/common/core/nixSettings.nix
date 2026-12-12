@@ -16,7 +16,7 @@
         "nix-command"
         "flakes"
       ];
-      trusted-users = ["${toString user}"];
+      trusted-users = ["${user}"];
       extra-substituters = [
         "https://hyprland.cachix.org"
         "https://wezterm.cachix.org"

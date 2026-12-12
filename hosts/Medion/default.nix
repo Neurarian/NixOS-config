@@ -14,7 +14,7 @@
   environment.systemPackages = [pkgs.brightnessctl];
 
   networking = {
-    hostName = "Medion"; # Define your hostname.
+    hostName = "Medion";
     networkmanager.ensureProfiles.profiles.ChArian_Inet.connection.interface-name = "wlp110s0";
     interfaces.enp109s0f1.wakeOnLan = {
       enable = true;
@@ -76,7 +76,6 @@
   };
 
   gaming.steam.enable = true;
-  security.pam.services.hyprlock = {};
 
   /*
      # Option to attach GPU to VFIO on boot
