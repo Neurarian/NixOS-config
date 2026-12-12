@@ -49,8 +49,6 @@
 
 
         # ---- FZF -----
-        eval "$(fzf --zsh)"
-
         export FZF_DEFAULT_COMMAND="fd --hidden --strip-cwd-prefix --exclude .git"
         export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
         export FZF_ALT_C_COMMAND="fd --type=d --hidden --strip-cwd-prefix --exclude .git"
@@ -87,11 +85,7 @@
         zstyle ':completion:*' list-colors ''${(s.:.)LS_COLORS}
         zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'eza -1 --color=always $realpath'
         zstyle ':fzf-tab:*' fzf-command ftb-tmux-popup
-
-        # ---- Zoxide (better cd) ----
-        eval "$(zoxide init zsh)"
       '';
-      # loginExtra = ''[[ "$(tty)" == /dev/tty2 ]] && hyprwrapper '';
     };
 
     # zsh promt
