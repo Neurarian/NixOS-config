@@ -1,25 +1,7 @@
-{
-  user,
-  pkgs,
-  ...
-}: {
-  home = {
-    username = "${user}";
-    homeDirectory = "/home/${user}";
-    stateVersion = "26.05";
-  };
-
+{pkgs, ...}: {
   imports = [
     ./common
   ];
-
-  xdg = {
-    enable = true;
-    userDirs = {
-      enable = true;
-      createDirectories = true;
-    };
-  };
 
   # Host specific packages to install in user env
   home.packages = [

@@ -1,24 +1,7 @@
-{
-  user,
-  lib,
-  ...
-}: {
-  home = {
-    username = "${user}";
-    homeDirectory = "/home/${user}";
-    stateVersion = "26.05";
-  };
-
+{lib, ...}: {
   imports = [
     ./common
   ];
-  xdg = {
-    enable = true;
-    userDirs = {
-      enable = true;
-      createDirectories = true;
-    };
-  };
 
   desktop = {
     # Enable entire hypr-ecosystem
