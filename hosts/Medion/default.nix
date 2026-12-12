@@ -1,6 +1,5 @@
 {
   inputs,
-  pkgs,
   config,
   ...
 }: {
@@ -110,7 +109,6 @@
 
   nixpkgs.config = {
     nvidia.acceptLicense = true;
-    allowUnfree = true;
   };
   system.stateVersion = "26.05";
 }

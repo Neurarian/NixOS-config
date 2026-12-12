@@ -70,8 +70,6 @@
     };
   };
 
-  nixpkgs.config.allowUnfree = true;
-
   # Hyprland specific system configurations
   desktop = {
     enable = true;

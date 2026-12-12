@@ -5,14 +5,14 @@
 }: {
   flake.lib = rec {
     user = "Liqyid";
+    overlays = [
+      inputs.neovim-nightly-overlay.overlays.default
+      self.overlays.default
+    ];
 
     mkPkgs = system:
       import inputs.nixpkgs {
-        inherit system;
-        overlays = [
-          inputs.neovim-nightly-overlay.overlays.default
-          self.overlays.default
-        ];
+        inherit system overlays;
         config.allowUnfree = true;
       };
 
@@ -21,7 +21,6 @@
       extraModules ? [],
     }:
       inputs.nixpkgs.lib.nixosSystem {
-        inherit system;
         specialArgs = {
           inherit inputs user;
         };
@@ -30,10 +29,16 @@
             "${self}/hosts/${hostname}"
             inputs.home-manager.nixosModules.home-manager
             {
+              nixpkgs = {
+                hostPlatform = system;
+                inherit overlays;
+                config.allowUnfree = true;
+              };
               home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
                 extraSpecialArgs = {
                   inherit inputs system user;
-                  pkgs = mkPkgs system;
                 };
                 users.${user} = {
                   imports = [

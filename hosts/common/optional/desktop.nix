@@ -16,6 +16,10 @@
   };
 
   config = lib.mkIf config.desktop.enable {
+    environment.pathsToLink = [
+      "/share/applications"
+      "/share/xdg-desktop-portal"
+    ];
     services.gvfs.enable = true;
 
     # Wayland support for chromium and electron apps
