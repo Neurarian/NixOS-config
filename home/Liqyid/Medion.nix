@@ -49,7 +49,7 @@
   # Services
   systemd.user.enable = true;
   power_monitor.enable = true;
-  polkit_gnome.enable = true;
+  services.polkit-gnome.enable = true;
 
   wayland.windowManager.hyprland.settings = {
     config = {
