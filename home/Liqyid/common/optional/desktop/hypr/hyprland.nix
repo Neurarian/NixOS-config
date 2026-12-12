@@ -84,113 +84,47 @@
         ];
         layer_rule = [
           {
-            _args = [
-              {
-                match = {namespace = "bar";};
-                blur = true;
-              }
-            ];
+            match.namespace = " bar";
+            blur = true;
+            ignore_alpha = 0.2;
+            xray = true;
           }
           {
-            _args = [
-              {
-                match = {namespace = "gtk4-layer-shell";};
-                blur = true;
-              }
-            ];
-          }
-          {
-            _args = [
-              {
-                match = {namespace = "bar";};
-                xray = 1;
-              }
-            ];
-          }
-          {
-            _args = [
-              {
-                match = {namespace = "bar";};
-                ignore_alpha = 0.2;
-              }
-            ];
-          }
-          {
-            _args = [
-              {
-                match = {namespace = "gtk4-layer-shell";};
-                ignore_alpha = 0.2;
-              }
-            ];
+            match.namespace = "gtk4-layer-shell";
+            blur = true;
+            ignore_alpha = 0.2;
           }
         ];
         window_rule = [
           {
-            _args = [
-              {
-                match = {pin = 1;};
-                border_color = lib.generators.mkLuaInline ''
-                  { colors = { pinnedWindow, pinnedWindowGrad }, angle = 45 }
-                '';
-              }
-            ];
+            match.pin = 1;
+            border_color = lib.generators.mkLuaInline "{ colors = { pinnedWindow, pinnedWindowGrad }, angle = 45 }";
           }
           {
-            _args = [
-              {
-                match = {class = "com.github.th-ch.youtube-music";};
-                workspace = 2;
-              }
-            ];
+            match.class = "com.github.th-ch.youtube-music";
+            workspace = 2;
           }
           {
-            _args = [
-              {
-                match = {class = "firefox";};
-                workspace = 4;
-              }
-            ];
+            match.class = "firefox";
+            idle_inhibit = "fullscreen";
+            workspace = 4;
           }
           {
-            _args = [
-              {
-                match = {class = "zen-beta";};
-                idle_inhibit = "fullscreen";
-                workspace = 4;
-              }
-            ];
+            match.class = "zen-beta";
+            idle_inhibit = "fullscreen";
+            workspace = 4;
           }
           {
-            _args = [
-              {
-                match = {class = "steam";};
-                workspace = 5;
-              }
-            ];
+            match.class = "steam";
+            workspace = 5;
           }
           {
-            _args = [
-              {
-                match = {class = "steam_app_.*";};
-                idle_inhibit = "focus";
-              }
-            ];
+            match.class = "steam_app_.*";
+            idle_inhibit = "focus";
           }
           {
-            _args = [
-              {
-                match = {class = "discord";};
-                workspace = "6 silent";
-              }
-            ];
-          }
-          {
-            _args = [
-              {
-                match = {class = "firefox";};
-                idle_inhibit = "fullscreen";
-              }
-            ];
+            match.class = "discord";
+            workspace = "6 silent";
           }
         ];
         config = {
@@ -206,12 +140,8 @@
             gaps_in = 5;
             gaps_out = 20;
             border_size = 2;
-            "col.active_border" = lib.generators.mkLuaInline ''
-              { colors = { activeBorder, activeBorderGrad }, angle = 45 }
-            '';
-            "col.inactive_border" = lib.generators.mkLuaInline ''
-              { colors = { inactiveBorder } }
-            '';
+            "col.active_border" = lib.generators.mkLuaInline "{ colors = { activeBorder, activeBorderGrad }, angle = 45 }";
+            "col.inactive_border" = lib.generators.mkLuaInline "{ colors = { inactiveBorder } }";
             layout = "dwindle";
             allow_tearing = true;
             resize_on_border = true;
