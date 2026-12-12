@@ -18,11 +18,8 @@ in {
         runtimeInputs = [inputs.hyprland.packages.${system}.default];
 
         text = ''
-          #!/bin/bash
-
           cd ~
 
-          export WLR_NO_HARDWARE_CURSORS=1
           export XCURSOR_SIZE=24
           export QT_AUTO_SCREEN_SCALE_FACTOR=1
           export QT_QPA_PLATFORM="wayland;xcb"
