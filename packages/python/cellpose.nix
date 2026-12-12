@@ -1,6 +1,6 @@
 {
   lib,
-  buildPythonApplication,
+  buildPythonPackage,
   fetchFromGitHub,
   # Deps
   numpy,
@@ -29,7 +29,7 @@
   # Test requirements
   pytestCheckHook,
 }:
-buildPythonApplication rec {
+buildPythonPackage rec {
   pname = "cellpose";
   version = "4.0.8";
   pyproject = true;

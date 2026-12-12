@@ -1,10 +1,12 @@
 {self, ...}: {
   flake.overlays.default = let
-    pack = "${self}/packages/";
-    pyPack = "${pack}/python/";
+    pack = "${self}/packages";
+    pyPack = "${pack}/python";
     nvimPack = self.nixosConfigurations.Loki.config.home-manager.users.${self.lib.user}.nixCats.out.packages;
   in
-    final: prev: {
+    final: prev: let
+      cellposePython = final.python312;
+    in {
       # Nvim packages
       nixCats = nvimPack.nvimFull;
       nixCatsStripped = nvimPack.nvimStripped;
@@ -13,15 +15,23 @@
       saint = prev.callPackage "${pack}/saint.nix" {};
 
       # Python packages
-      roifile = prev.python312Packages.callPackage "${pyPack}/roifile.nix" {};
-      fill-voids = prev.python312Packages.callPackage "${pyPack}/fill-voids.nix" {};
-      segment-anything = prev.python312Packages.callPackage "${pyPack}/segment-anything.nix" {};
-      cellpose = prev.python312Packages.callPackage "${pyPack}/cellpose.nix" {
-        inherit (final) roifile fill-voids segment-anything;
-        # Mitigate test failure
-        pyqtgraph = prev.python312Packages.pyqtgraph.overridePythonAttrs (_: {
-          disabledTestPaths = ["tests/exporters/test_svg.py"];
-        });
-      };
+      pythonPackagesExtensions =
+        prev.pythonPackagesExtensions
+        ++ [
+          (pyFinal: pyPrev: {
+            roifile = pyFinal.callPackage "${pyPack}/roifile.nix" {};
+            fill-voids = pyFinal.callPackage "${pyPack}/fill-voids.nix" {};
+            segment-anything = pyFinal.callPackage "${pyPack}/segment-anything.nix" {};
+            cellpose = pyFinal.callPackage "${pyPack}/cellpose.nix" {
+              # Mitigate test failure
+              pyqtgraph = pyPrev.pyqtgraph.overridePythonAttrs (old: {
+                disabledTestPaths = (old.disabledTestPaths or []) ++ ["tests/exporters/test_svg.py"];
+              });
+            };
+          })
+        ];
+
+      # Top-level app
+      cellpose = cellposePython.pkgs.toPythonApplication cellposePython.pkgs.cellpose;
     };
 }
