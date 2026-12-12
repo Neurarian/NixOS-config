@@ -1,14 +1,14 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: {
   options = {
-    hardware.services.backlight.enable = lib.mkEnableOption "Enable brillo backlight control for notebook";
+    hardware.services.backlight.enable = lib.mkEnableOption "Enable brightnessctl backlight control for notebook";
   };
 
   config = lib.mkIf config.hardware.services.backlight.enable {
-    hardware.brillo.enable = true;
-    hardware.acpilight.enable = true;
+    environment.systemPackages = [pkgs.brightnessctl];
   };
 }

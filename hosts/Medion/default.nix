@@ -11,7 +11,6 @@
     ../common/optional
     inputs.disko.nixosModules.disko
   ];
-  environment.systemPackages = [pkgs.brightnessctl];
 
   networking = {
     hostName = "Medion";
