@@ -13,6 +13,9 @@
   };
 
   config = lib.mkIf config.desktop.applications.ags.enable {
+    systemd.user.services.matshell.Service.Environment = [
+      "GDK_WAYLAND_DISABLE=ext_background_effect_manager_v1"
+    ];
     programs.matshell = {
       enable = true;
       autostart = true;
