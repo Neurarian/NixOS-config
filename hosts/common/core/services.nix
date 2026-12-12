@@ -19,21 +19,18 @@
 
       # Configure PulseAudio backend for better compatibility
       extraConfig.pipewire-pulse."92-low-latency" = {
-        context.modules = [
+        "pulse.properties" = [
           {
-            name = "libpipewire-module-protocol-pulse";
-            args = {
-              "pulse.min.req" = "512/48000";
-              "pulse.default.req" = "512/48000";
-              "pulse.max.req" = "512/48000";
-              "pulse.min.quantum" = "128/48000";
-              "pulse.max.quantum" = "2048/48000";
-            };
+            "pulse.min.req" = "512/48000";
+            "pulse.default.req" = "512/48000";
+            "pulse.max.req" = "512/48000";
+            "pulse.min.quantum" = "128/48000";
+            "pulse.max.quantum" = "2048/48000";
           }
         ];
         "stream.properties" = {
           "node.latency" = "512/48000";
-          "resample.quality" = 1;
+          "resample.quality" = 4;
         };
       };
     };
